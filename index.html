@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhura Barve | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .skill-bar-container {
+            overflow: hidden;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.05);
+        }
+        .dark .skill-bar-container {
+            background: rgba(255,255,255,0.05);
+        }
+        .skill-bar-fill {
+            width: 0;
+            height: 100%;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .skill-bar-container.animate .skill-bar-fill {
+            width: var(--skill-width);
+        }
+
+        .animated-section {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+        }
+
+        /* Resume Button Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .resume-btn-pulse:hover {
+            animation: pulse 1s infinite;
+        }
+        .resume-btn-border {
+            position: relative;
+            overflow: hidden;
+        }
+        .resume-btn-border:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        .resume-btn-border:hover:after {
+            width: 100%;
+        }
+        body {
+            font-family: monospace;
+        }
+        .cursor {
+            animation: blink 1s infinite;
+            font-weight: 100;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+    </style>
+</head>
+
+<!-- <body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-500"> -->
+
+<body class="bg-white dark:bg-black text-black dark:text-white min-h-screen transition-colors duration-500">
+    <!-- Canvas for the space effect -->
+    <canvas id="space-canvas"></canvas>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <header
+            class="flex justify-between items-center py-6 border-b border-black dark:border-white sticky top-0 bg-white/80 dark:bg-black/80 backdrop-blur-sm z-10">
+            <h1 id="scroll-to-top-name" class="text-lg font-semibold tracking-wider cursor-pointer hover:underline">Madhura.Barve</h1>
+            <nav class="flex items-center space-x-3 sm:space-x-4 md:space-x-6">
+                <a href="#tech-stack" class="hidden sm:inline hover:underline text-sm md:text-base">Tech-Stack</a>
+                <!-- <a href="#project" class="hidden sm:inline hover:underline text-sm md:text-base">Projects</a> -->
+                <a href="#contact" class="hover:underline text-sm md:text-base">Contact</a>
+                <a href="Images\Madhura_G_Barve_Resume.pdf"
+                    id="resume-link-header" download target="_blank"
+                    class="hover:underline text-sm md:text-base inline-block px-4 py-2 sm:px-6 sm:py-3 bg-white/10 dark:bg-white/5 backdrop-blur-md border border-black/50 dark:border-white/50 rounded-lg hover:bg-white/20 dark:hover:bg-white/10 transition-colors resume-btn-border">
+                    Resume
+                </a>
+
+                <span class="text-gray-400 dark:text-gray-600">|</span>
+                <button id="theme-toggle" class="focus:outline-none">
+                    <!-- Moon Icon -->
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    <!-- Sun Icon (hidden by default) -->
+                    <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="w-5 h-5 hidden">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="py-12 md:py-16 flex flex-col md:flex-row items-center animated-section">
+                <div class="md:w-3/5">
+                    <h2 class="text-4xl md:text-5xl font-light mb-4 text-center md:text-left" id="typing-text">Hello, I'm <span id="dynamic-text"></span><span class="cursor">|</span></h2>
+                    <p class="text-lg mb-8 leading-relaxed max-w-xl mx-auto md:mx-0 text-left px-4 md:px-0">Detail-oriented engineer seeking a challenging role in Java Development and Application Support Engineering,
+leveraging 1.5 years of hands-on experience in Spring Boot, Microservices, cloud platforms (AWS and Azure),
+application monitoring, and database operations to build scalable, reliable, and automation-driven solutions
+while contributing to organizational growth.
+                        </p>
+                    <div class="text-center md:text-left">
+                        <a href="Images\Madhura_G_Barve_Resume.pdf"
+                            id="resume-link-header" download target="_blank"
+                            class="text-sm md:text-base inline-block px-4 py-2 sm:px-6 sm:py-3 bg-white/10 dark:bg-white/5 backdrop-blur-md border border-black/50 dark:border-white/50 rounded-lg hover:bg-white/20 dark:hover:bg-white/10 transition-all
+                            resume-btn-pulse 
+                            ">
+                            Resume
+                        </a>
+                    </div>
+
+                </div>
+                <div class="md:w-2/5 mt-10 md:mt-0 flex justify-center">
+                    <img src="Images/MyImg.jpeg" alt="Madhura Profile" class="w-72 h-auto transition-transform duration-300 hover:scale-105 animate-float">
+                </div>
+                <style>
+                    @keyframes float {
+                        0%, 100% {
+                            transform: translateY(0);
+                        }
+                        50% {
+                            transform: translateY(-20px);
+                        }
+                    }
+                    .animate-float {
+                        animation: float 3s ease-in-out infinite;
+                    }
+                </style>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="animated-section py-8">
+                <h2 class="text-3xl font-light mb-12">Experience</h2>
+                <div class="relative pl-8">
+                    <div class="absolute left-0 h-full w-0.5 bg-black dark:bg-white top-2"></div>
+                    <!-- Experience Items -->
+                    <div class="mb-12 relative">
+                        <div
+                            class="absolute -left-[38px] top-1.5 w-4 h-4 rounded-full border-2 border-black dark:border-white bg-white dark:bg-black">
+                        </div>
+                        <div
+                            class="bg-white/10 dark:bg-white/5 backdrop-blur-md px-6 py-3 rounded-lg border border-black/50 dark:border-white/50 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-lg dark:hover:shadow-white/20">
+                            <h3 class="text-xl font-semibold">Application Support Engineer</h3>
+                            <p class="text-md">Cognizant Technology Solutions, Chennai</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 my-1">September 2024 -> Present</p>
+                            <p class="mt-2 text-base leading-relaxed">Ensured high availability of critical applications
+                                by implementing proactive monitoring, automation workflows, and incident management
+                                practices using Datadog, AppDynamics, and CloudWatch.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tech Stack Section -->
+            <section id="tech-stack" class="animated-section py-12">
+                <div class="bg-white/10 dark:bg-white/5 backdrop-blur-md p-6 md:p-8 rounded-lg border border-black/50 dark:border-white/50">
+                    <h2 class="text-3xl font-light mb-12">Tech Stack</h2>
+                    <div class="space-y-12">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-6">Tools & Frameworks</h3>
+                            <div id="tools-skills" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4"></div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-6">Programming Languages</h3>
+                            <div id="lang-skills" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="animated-section py-12">
+                <h2 class="text-3xl font-light mb-12">Projects</h2>
+                <div
+                    class="border border-black dark:border-white rounded-lg shadow-md bg-white/80 dark:bg-black/80 backdrop-blur-sm">
+                    <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 rounded-t-lg flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500 mr-auto"></div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">projects@madhura.barve: ~</span>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-6">
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> <span class="font-bold">Employee Management System</span></p>
+                            <p class="pl-4">L_ REST API Development – Employee Module: Developed a RESTful Employee Management System
+implementing add, update, delete, retrieve, and search by department with exception handling and request
+validation, enabling complete ATS-compliant CRUD workflow.</p>
+                              <p class="pl-4">L_ MySQL Database Spring Data JPA: Integrated MySQL database using Spring Data JPA and Hibernate
+ORM, ensuring data integrity, optimized query performance, and efficient transaction management through
+Controller–Service–Repository architecture</p>
+                              <p class="pl-4">L_ Postman API Testing Validation: Tested and validated REST endpoints using Postman including employee
+filters by department, log analysis, and functional verification to support reliable production-ready API operations.</p>
+                              <p class="pl-4">L_ Hibernate ORM Transactions: Integrated MySQL database with Hibernate ORM for automatic table
+mapping and efficient transaction management.</p>
+                            <p class="pl-4"> L_ Tech:Java, Spring Boot, Spring Data JPA, Hibernate ORM, MySQL, REST APIs, Postman, Postman
+Testing, Postman Documentation</p>
+                            <!-- <a href="https://rajmulik511.github.io/GitaverseAi/" target="_blank" rel="noopener noreferrer" class="pl-4 hover:underline"> L_ [ view project in detail ]</a> -->
+                        </div>
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> <span class="font-bold">Order and User Microservices</span></p>
+                            <p class="pl-4"> L_ User Service: Designed User Microservice providing create user and fetch user capabilities with validation and
+global exception handling, exposing RESTful endpoints for downstream communication.
+</p>
+                            <p class="pl-4"> L_ Order Service: Developed Order Microservice enabling create orders for a specific user and fetch orders for user
+using Spring Data JPA with MySQL and Hibernate ORM, ensuring transactional consistency and optimized
+queries.</p>
+                            <p class="pl-4"> L_ Inter-Service Communication Testing: Implemented microservices architecture with
+Controller–Service–Repository layers, integrated User and Order services through REST APIs, and tested
+workflows using Postman for end-to-end verification.</p>
+                            
+                            <p class="pl-4"> L_ Tech: Java, Spring Boot, Microservices, Spring Data JPA, Hibernate ORM, MySQL, REST APIs, Postman</p>
+                            <!-- <a href="https://github.com/Rajmulik511" target="_blank" rel="noopener noreferrer" class="pl-4 hover:underline"> L_ [ view project in detail ]</a> -->
+                        </div>
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> <span class="font-bold">Gen AI Knowledge Transfer Automation Platform:</span></p>
+                            <p class="pl-4">L_ AI-Driven KT Platform: Developed a Gen AI–powered Knowledge Transfer Automation Website using
+lovable.ai to reduce time-consuming senior-led KT sessions for freshers entering projects.</p>
+                            <p class="pl-4">L_ Onboarding Automation Portal: Implemented a full responsive website providing project exposure modules,
+team guidelines, and support runbooks, improving onboarding efficiency and accelerating fresher productivity</p>
+                            <p class="pl-4">L_ Tech: lovable.ai, Generative AI, Website Development, AI-based KT Automation.</p>
+                            <!-- <a href="https://github.com/Rajmulik511" target="_blank" rel="noopener noreferrer" -->
+                                <!-- class="pl-4 hover:underline"> L_ [ see all on GitHub ]</a> -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="animated-section py-12">
+                <h2 class="text-3xl font-light mb-12">Education</h2>
+                <div
+                    class="border border-black dark:border-white rounded-lg shadow-md bg-white/80 dark:bg-black/80 backdrop-blur-sm">
+                    <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 rounded-t-lg flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500 mr-auto"></div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">education@madhura.barve: ~</span>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-4">
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> Amrutvahini College of Engineering,
+                                Ahilyanagar</p>
+                            <p class="pl-4"> L_ B.E Computer Science (2020 - 2024)</p>
+                            <p class="pl-4"> L_ CGPA: 8.1</p>
+                        </div>
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> Dr. M. K. Umathe College, Nagpur
+                            </p>
+                            <p class="pl-4"> L_ Maharashtra HSC, Class XII (2018 - 2020)</p>
+                            <p class="pl-4"> L_ Percentage: 74%</p>
+                        </div>
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> Agragami High School, Wardha
+                            </p>
+                            <p class="pl-4"> L_ Maharashtra SSC, Class X (2018)</p>
+                            <p class="pl-4"> L_ Percentage: 94.20%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic and Extracurricular Section -->
+            <section class="animated-section py-12">
+                <h2 class="text-3xl font-light mb-12">Achievements and Responsibilities</h2>
+                <div
+                    class="border border-black dark:border-white rounded-lg shadow-md bg-white/80 dark:bg-black/80 backdrop-blur-sm">
+                    <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 rounded-t-lg flex items-center">
+                        <div class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500 mr-auto"></div>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">activities@madhura.barve: ~</span>
+                    </div>
+                    <div class="p-6 md:p-8 space-y-4">
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> VibeCoding</p>
+                            <p class="pl-4"> L_ Participated in Cognizant’s Vibe Coding Hackathon, part of the world’s largest online generative AI
+hackathon that set a Guinness World Record showcasing innovation, collaboration, and AI-driven development skills</p>
+                        </div>
+                        <div>
+                            <p><span class="text-green-500">&gt;</span> Cognizant Internal Ideathon</p>
+                            <p class="pl-4"> L_ Submitted an idea focused on process automation and workflow optimization as part of
+Cognizant’s internal Ideathon initiative, demonstrating analytical thinking and innovation mindset</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="animated-section py-12">
+                <div class="flex flex-col md:flex-row gap-16">
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-lg mb-4"><span class="text-green-500">&gt;</span> Send me a message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="name" class="block mb-1">Name :</label>
+                                <input type="text" id="name" name="name"
+                                    class="w-full bg-transparent border border-black dark:border-white rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-colors"
+                                    required />
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-1">Email :</label>
+                                <input type="email" id="email" name="email"
+                                    class="w-full bg-transparent border border-black dark:border-white rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-colors"
+                                    required />
+                            </div>
+                            <div>
+                                <label for="message" class="block mb-1">Message :</label>
+                                <textarea id="message" name="message" rows="4"
+                                    class="w-full bg-transparent border border-black dark:border-white rounded-sm px-3 py-2 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white transition-colors"
+                                    required></textarea>
+                            </div>
+                            <button type="submit"
+                                class="px-6 py-2 border border-black dark:border-white rounded-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">Send
+                                Message</button>
+                        </form>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-lg mb-4"><span class="text-green-500">&gt;</span> Find me online</h3>
+                        <div class="space-y-3">
+                            <a href="mailto:madhurabarve0907@gmail.co"
+                                class="flex items-center space-x-2 hover:underline">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="w-5 h-5">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                <span>madhurabarve0907@gmail.com</span>
+                            </a>
+                            <a href="https://github.com/Madhura-barve" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center space-x-2 hover:underline">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="w-5 h-5">
+                                    <path
+                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5 28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                    </path>
+                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                </svg>
+                                <span>https://github.com/Madhura-barve</span>
+                            </a>
+                            <a href="https://linkedin.com/in/madhurabarve01" target="_blank"
+                                rel="noopener noreferrer" class="flex items-center space-x-2 hover:underline">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="w-5 h-5">
+                                    <path
+                                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                    </path>
+                                    <rect width="4" height="12" x="2" y="9"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                                <span>linkedin.com/in/madhurabarve01</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer
+            class="py-6 border-t border-black dark:border-white text-center text-sm text-gray-500 dark:text-gray-400">
+            <p>Madhura Gajanan Barve © <span id="year"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Scroll to Top on Name Click Only ---
+            const scrollToTopName = document.getElementById('scroll-to-top-name');
+            scrollToTopName.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            // --- Typing Animation ---
+            const dynamicText = document.getElementById('dynamic-text');
+            const words = ['Developer', 'Madhura.'];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let isFirstRun = !localStorage.getItem('animationShown');
+
+            function typeEffect() {
+                const currentWord = words[wordIndex];
+                
+                if (!isFirstRun) {
+                    dynamicText.textContent = 'Madhura.';
+                    return;
+                }
+
+                if (isDeleting) {
+                    dynamicText.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    dynamicText.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentWord.length && wordIndex === 0) {
+                    setTimeout(() => {
+                        isDeleting = true;
+                    }, 500);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex++;
+                    if (wordIndex === words.length) {
+                        localStorage.setItem('animationShown', 'true');
+                        isFirstRun = false;
+                        return;
+                    }
+                }
+
+                const typingSpeed = isDeleting ? 100 : 200;
+                setTimeout(typeEffect, typingSpeed);
+            }
+
+            // Start the typing animation
+            typeEffect();
+
+            // --- Data ---
+            const skills = {
+                toolsAndFrameworks: [
+                    { name: "Spring Boot", level: 4 }, { name: "AWS", level: 4 }, { name: "Azure Log Analytics", level: 3 }, { name: "Datadog", level: 4 },
+                    { name: "AppDynamics", level: 4 }, { name: "ServiceNow", level: 4 }, { name: "Root Cause Analysis (RCA)", level: 5 }, { name: "Incident Management", level: 5 }, { name: "AWS CloudWatch", level: 3 },{ name: "AWS S3", level: 3 },
+                    { name: "SLA Operations", level: 5 }, { name: "AWS EC2", level: 3 }, { name: "VS CODE", level: 5 }, { name: "Azure DevOps (ADO) Release Management", level: 2 },
+                    { name: "Microservices Architecture", level: 4 }, { name: "Spring Data JPA", level: 4 }, { name: "GitHub", level: 5 },{ name: "REST APIs", level: 5 },
+                    { name: "Postman", level: 5 }, { name: "Incident Management", level: 5 }, 
+                ],
+                programmingLanguages: [
+                    { name: "Java", level: 4 }, { name: "MySQL", level: 4 }, { name: "HTML", level: 3 },
+                    { name: "CSS", level: 3 }, { name: "JavaScript", level: 3 }, { name: "Shell Scripting", level: 3 },
+                    { name: "SQL", level: 4 }, { name: "PL/SQL", level: 3 },
+                ]
+            };
+
+            // --- Populate Skills ---
+            const createSkillBar = (level) => `
+                <div class="w-24 h-4 border border-black dark:border-white flex items-center p-0.5 skill-bar-container" style="--skill-width: ${level * 20}%">
+                    <div class="skill-bar-fill bg-black dark:bg-white"></div>
+                </div>
+            `;
+
+            const toolsContainer = document.getElementById('tools-skills');
+            skills.toolsAndFrameworks.forEach(skill => {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'flex items-center justify-between';
+                skillDiv.innerHTML = `<span>${skill.name}</span> ${createSkillBar(skill.level)}`;
+                toolsContainer.appendChild(skillDiv);
+            });
+
+            const langContainer = document.getElementById('lang-skills');
+            skills.programmingLanguages.forEach(skill => {
+                const skillDiv = document.createElement('div');
+                skillDiv.className = 'flex items-center justify-between';
+                skillDiv.innerHTML = `<span>${skill.name}</span> ${createSkillBar(skill.level)}`;
+                langContainer.appendChild(skillDiv);
+            });
+
+            // Initialize skill bars
+            const initSkillBars = () => {
+                document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.style.transform = 'translateX(-100%)';
+                });
+            };
+
+            // Animate skill bars when they come into view
+            const skillBarsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        skillBarsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.skill-bar-container').forEach(bar => {
+                skillBarsObserver.observe(bar);
+            });
+
+            // Observe all skill bars
+            document.querySelectorAll('.skill-bar-container').forEach(bar => {
+                skillBarsObserver.observe(bar);
+            });
+
+            // --- Dark Mode Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+            const html = document.documentElement;
+
+            // --- Space Particle Animation Variables ---
+            const canvas = document.getElementById('space-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray;
+
+            const setTheme = (theme) => {
+                localStorage.setItem('theme', theme);
+                if (theme === 'dark') {
+                    html.classList.add('dark');
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                } else {
+                    html.classList.remove('dark');
+                    moonIcon.classList.remove('hidden');
+                    sunIcon.classList.add('hidden');
+                }
+                initParticles();
+            };
+
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            setTheme(currentTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const newTheme = html.classList.contains('dark') ? 'light' : 'dark';
+                setTheme(newTheme);
+            });
+
+            // --- Footer Year ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Scroll Animation ---
+            const animatedSections = document.querySelectorAll('.animated-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedSections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Space Particle Animation Functions ---
+            function setupCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                if (canvas.height > 0 && canvas.width > 0) {
+                    const numberOfParticles = (canvas.height * canvas.width) / 9000;
+                    for (let i = 0; i < numberOfParticles; i++) {
+                        let size = Math.random() * 2 + 1;
+                        let x = Math.random() * canvas.width;
+                        let y = Math.random() * canvas.height;
+                        let directionY = (Math.random() * 0.8) + 0.2;
+                        let color = document.documentElement.classList.contains('dark') ? 'white' : 'black';
+                        particlesArray.push({ x, y, directionY, size, color });
+                    }
+                }
+            }
+
+            function animateParticles() {
+                if (!particlesArray) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    let particle = particlesArray[i];
+                    particle.y -= particle.directionY;
+                    if (particle.y < 0) {
+                        particle.x = Math.random() * canvas.width;
+                        particle.y = canvas.height;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2, false);
+                    ctx.fillStyle = particle.color;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', () => {
+                setupCanvas();
+                initParticles();
+            });
+
+            // --- Contact Form Logic ---
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                let isValid = true;
+
+                // Validate Name
+                if (nameInput.value.trim() === '') {
+                    nameInput.classList.add('border-red-500', 'dark:border-red-500');
+                    isValid = false;
+                } else {
+                    nameInput.classList.remove('border-red-500', 'dark:border-red-500');
+                }
+
+                // Validate Email
+                if (emailInput.value.trim() === '') {
+                    emailInput.classList.add('border-red-500', 'dark:border-red-500');
+                    isValid = false;
+                } else {
+                    emailInput.classList.remove('border-red-500', 'dark:border-red-500');
+                }
+
+                // Validate Message
+                if (messageInput.value.trim() === '') {
+                    messageInput.classList.add('border-red-500', 'dark:border-red-500');
+                    isValid = false;
+                } else {
+                    messageInput.classList.remove('border-red-500', 'dark:border-red-500');
+                }
+
+                if (isValid) {
+                    const name = nameInput.value.trim();
+                    const email = emailInput.value.trim();
+                    const message = messageInput.value.trim();
+
+                    const subject = `${name} is interested in your profile`;
+                    const body = `Message from: ${name} (${email})\n\n${message}`;
+
+                    const mailtoLink = `mailto:madhurabarve0907@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+                    window.location.href = mailtoLink;
+                }
+            });
+
+            // Add a way to reset animation for testing (hidden feature)
+            document.getElementById('typing-text').addEventListener('dblclick', () => {
+                localStorage.removeItem('animationShown');
+                location.reload();
+            });
+            // Remove red border on input
+            [nameInput, emailInput, messageInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    if (input.value.trim() !== '') {
+                        input.classList.remove('border-red-500', 'dark:border-red-500');
+                    }
+                });
+            });
+            // Initial setup
+            setupCanvas();
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
+
+
